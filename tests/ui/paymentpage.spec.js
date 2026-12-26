@@ -20,6 +20,7 @@ test('TC-UI-06: Payment', async ({ page }) => {
   await cartPage.searchProduct('Top');
   await cartPage.addFirstProductToCart();
   await cartPage.clickViewCart();
+  await page.waitForSelector('#cart_info_table');
 
   // 3. Checkout
   await checkoutPage.clickProceedToCheckout();
