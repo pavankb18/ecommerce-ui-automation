@@ -1,4 +1,3 @@
-// pages/ProductPage.js
 class ProductPage {
   constructor(page) {
     this.page = page;
@@ -7,10 +6,10 @@ class ProductPage {
     this.searchProductInput = '#search_product';
     this.submitSearchButton = '#submit_search';
     this.searchedProductsHeading = 'h2.title.text-center';
-    this.productNames = '.features_items .productinfo p';
   }
 
   async goto() {
+    await this.page.route('**/*google*', route => route.abort());
     await this.page.goto('/');
   }
 
@@ -19,12 +18,9 @@ class ProductPage {
   }
 
   async searchProduct(keyword) {
+    await this.page.waitForSelector(this.searchProductInput);
     await this.page.fill(this.searchProductInput, keyword);
     await this.page.click(this.submitSearchButton);
-  }
-
-  async verifySearchResultsVisible() {
-    await this.page.waitForSelector(this.searchedProductsHeading);
   }
 }
 
