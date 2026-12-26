@@ -1,33 +1,34 @@
-const {test,expect} = require('@playwright/test')
-const LoginPage = require('../../pages/LoginPage')
-const CartPage = require('../../pages/CartPage')
-const CheckoutPage = require('../../pages/CheckoutPage')
-const PaymentPage = require('../../pages/PaymentPage')
-test('TC-UI-06: Payment',async({page})=>{
-    const loginpage = new LoginPage(page)
-    const productpage = new ProductPage(page)
-    const cartpage = new CartPage(page)
-    const checkoutpage = new CheckoutPage(page)
-    const paymentpage = new PaymentPage(page)
+const { test, expect } = require('@playwright/test');
+const LoginPage = require('../../pages/LoginPage');
+const CartPage = require('../../pages/CartPage');
+const CheckoutPage = require('../../pages/CheckoutPage');
+const PaymentPage = require('../../pages/PaymentPage');
 
-    await loginpage.goto()
-    await loginpage.clickSignupLogin()
-   await  loginpage.fill('testuser12309@example.com', 'Test@1234')
+test('TC-UI-06: Payment', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  const cartPage = new CartPage(page);
+  const checkoutPage = new CheckoutPage(page);
+  const paymentPage = new PaymentPage(page);
 
-  await cartpage.goto()
-  await cartpage.clickProducts()
-  await cartpage.searchProduct('Top')
-  await cartpage.addFirstProductToCart()
-  await cartpage.clickViewCart()
+  // 1. Login
+  await loginPage.goto();
+  await loginPage.clickSignupLogin();
+  await loginPage.login('testuser12309@example.com', 'Test@1234');
 
-  await checkoutpage.clickProceedToCheckout()
-await checkoutpage.clickPlaceOrder()
- 
-await paymentpage.fillPaymentDetails()
-await paymentpage.clickPaymentAndConfirm()
+  // 2. Search & Add to Cart
+  await cartPage.clickProducts();
+  await cartPage.searchProduct('Top');
+  await cartPage.addFirstProductToCart();
+  await cartPage.clickViewCart();
 
-await expect(page.locator('h2[data-qa="order-placed"]')).toContainText('order Placed!')
+  // 3. Checkout & Place Order
+  await checkoutPage.clickProceedToCheckout();
+  await checkoutPage.clickPlaceOrder();
 
+  // 4. Payment
+  await paymentPage.fillPaymentDetails();
+  await paymentPage.clickPayAndConfirm();
 
-
-})
+  // 5. Verify Order Placed
+  await expect(page.locator('h2[data-qa="order-placed"]')).toContainText('Order Placed!');
+});
