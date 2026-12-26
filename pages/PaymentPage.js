@@ -1,29 +1,27 @@
-class PaymentPage{
-    constructor (page){
-        page = new page
-    this.nameOfCardInput = 'input[data-qa="name-on-card"]'
-    this.cardNumberInput = 'input[data-qa="card-number"]'  
-    this.cvcInput = 'input[data-qa="cvc"]'
-    this.expiryMonthInput = 'input[data-qa="expiry-month"]'
-    this.expiryYearInput = 'input[data-qa="expiry-year"]'
-    this.payButton = 'button[data-qa="pay-button"]'
-    }
-    async goto(){
-        await this.page.goto('/')
-    }
-    async fillPaymentDetails(){
-        await this.page.fill (this.nameOfCard,'Test User')
-        await this.page.fill(this.cardNumber,'41111111')
-        await this.page.fill(this.cvc,'411')
-        await this.page.fill(this.expiryMonth,'04')
-        await this.page.fill(this.expiryYear,'2018')
-    
-    }
-    async clickPayAndConfirm(){
-        await this.page.click(this.payButton)
-    }
+class PaymentPage {
+  constructor(page) {
+    this.page = page;
 
+    this.nameOnCard = '#name_on_card';
+    this.cardNumber = '#card_number';
+    this.cvc = '#cvc';
+    this.expiryMonth = '#card_exp_month';
+    this.expiryYear = '#card_exp_year';
+    this.payButton = 'button[data-qa="pay-button"]';
+  }
 
+  async fillPaymentDetails() {
+    await this.page.waitForSelector(this.nameOnCard);
+    await this.page.fill(this.nameOnCard, 'Test User');
+    await this.page.fill(this.cardNumber, '4111111111111111');
+    await this.page.fill(this.cvc, '123');
+    await this.page.fill(this.expiryMonth, '12');
+    await this.page.fill(this.expiryYear, '2028');
+  }
+
+  async clickPayAndConfirm() {
+    await this.page.click(this.payButton);
+  }
 }
-module.exports = PaymentPage
 
+module.exports = PaymentPage;

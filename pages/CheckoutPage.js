@@ -6,10 +6,12 @@ class CheckoutPage {
   }
 
   async clickProceedToCheckout() {
+    await this.page.waitForSelector(this.proceedToCheckoutBtn);
     await this.page.click(this.proceedToCheckoutBtn);
   }
 
   async clickPlaceOrder() {
+    await this.page.waitForSelector(this.placeOrderBtn);
     await this.page.click(this.placeOrderBtn);
   }
 }

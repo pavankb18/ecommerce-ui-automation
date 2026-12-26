@@ -15,13 +15,13 @@ test('TC-UI-06: Payment', async ({ page }) => {
   await loginPage.clickSignupLogin();
   await loginPage.login('testuser12309@example.com', 'Test@1234');
 
-  // 2. Search & Add to Cart
+  // 2. Add to cart
   await cartPage.clickProducts();
   await cartPage.searchProduct('Top');
   await cartPage.addFirstProductToCart();
   await cartPage.clickViewCart();
 
-  // 3. Checkout & Place Order
+  // 3. Checkout
   await checkoutPage.clickProceedToCheckout();
   await checkoutPage.clickPlaceOrder();
 
